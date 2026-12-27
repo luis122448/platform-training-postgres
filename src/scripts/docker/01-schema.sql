@@ -30,7 +30,7 @@ CREATE TABLE public.tbl_class (
 CREATE TABLE public.tbl_comment (
     dislike_comment integer,
     like_comment integer,
-    register_date date,
+    register_date timestamp(6) without time zone,
     create_at timestamp(6) without time zone,
     create_by bigint,
     id_class bigint NOT NULL,
