@@ -20,7 +20,8 @@ Acceso demo: empresa `0000000001`, usuario `TEST`, contraseña `1073741824` (la 
 | `src/scripts/docker/03-exam.sql` | Intentos de examen (`tbl_user_exam`) y banco de 20 preguntas del examen 1 |
 | `src/scripts/docker/04-durations-votes.sql` | Duración real de los videos (`tbl_class.duration`) y un voto por usuario (`tbl_comment_vote`) |
 | `src/scripts/docker/05-demo-content.sql` | Contenido demo: 5 módulos más (Logística, Comercial, Contabilidad y Finanzas, Tesorería, Producción), 8 cursos, clases con videos reales, docentes, exámenes y comentarios |
-| `src/scripts/maintenance/reset-demo.sql` | Restaura la demo al estado inicial (no es un script de inicio) |
+| `src/scripts/docker/06-showcase-comments.sql` | Comentarios del curso 1 (vitrina): autores ficticios con avatares ilustrados (sin acceso al login) y fechas relativas al día de ejecución |
+| `src/scripts/maintenance/reset-demo.sql` | Restaura la demo al estado inicial: progreso, intentos, votos y comentarios de usuarios; conserva los comentarios semilla (1-99 y 101-110) con sus likes y fechas relativas (no es un script de inicio) |
 
 Los scripts de `docker/` se ejecutan desde `/docker-entrypoint-initdb.d` solo con el directorio de datos
 vacío (primer arranque). Los cambios posteriores se aplican con `psql`; los scripts nuevos son idempotentes:
