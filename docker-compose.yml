@@ -1,0 +1,17 @@
+# Local development database. Usage: POSTGRES_PASSWORD=... docker compose up -d
+services:
+  platform-training-postgres:
+    container_name: platform-training-postgres
+    build: .
+    environment:
+      POSTGRES_USER: platform_training
+      POSTGRES_DB: platform_training
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      TZ: America/Lima
+    ports:
+      - "5432:5432"
+    volumes:
+      - platform-training-pgdata:/var/lib/postgresql/data
+
+volumes:
+  platform-training-pgdata:
