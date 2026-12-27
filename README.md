@@ -2,56 +2,75 @@
 
 # Platform Training - PostgreSQL
 
-PostgreSQL 17 database for **Platform Training** (online training academy). It is the only
-database of the project and is independent from Smart-Shell.
+Base de datos PostgreSQL 17 de **Platform Training**, una academia online. Es la única base de datos
+del proyecto y es independiente de Smart-Shell.
 
-## Contents
+## Demo en Vivo
 
-| Script | Purpose |
-|--------|---------|
-| `src/scripts/docker/01-schema.sql` | Schema (tables `tbl_*`), generated from the Spring Boot JPA entities |
-| `src/scripts/docker/02-data.sql` | Demo data: company, users, teacher, module RR HH, course, classes (YouTube) and comments |
-| `src/scripts/docker/03-exam.sql` | Exam attempts table (`tbl_user_exam`) and the 20-question bank for exam 1 |
-| `src/scripts/docker/04-durations-votes.sql` | Real video durations (`tbl_class.duration`) and one vote per user per comment (`tbl_comment_vote`) |
+**https://platform-training.bbg.pe**
 
-The scripts run automatically from `/docker-entrypoint-initdb.d` only when the data directory is
-empty (first start). Later schema changes must be applied manually with `psql`; new scripts are
-written idempotently so they can be run against an existing database:
+Acceso demo: empresa `0000000001`, usuario `TEST`, contraseña `1073741824` (la tarjeta *Demo access* del login rellena el formulario y el código de verificación).
+
+## Scripts
+
+| Script | Propósito |
+|--------|-----------|
+| `src/scripts/docker/01-schema.sql` | Esquema (tablas `tbl_*`) generado desde las entidades JPA |
+| `src/scripts/docker/02-data.sql` | Datos demo: empresa, usuarios, docente, módulo RR HH, curso, clases (YouTube) y comentarios |
+| `src/scripts/docker/03-exam.sql` | Intentos de examen (`tbl_user_exam`) y banco de 20 preguntas del examen 1 |
+| `src/scripts/docker/04-durations-votes.sql` | Duración real de los videos (`tbl_class.duration`) y un voto por usuario (`tbl_comment_vote`) |
+| `src/scripts/maintenance/reset-demo.sql` | Restaura la demo al estado inicial (no es un script de inicio) |
+
+Los scripts de `docker/` se ejecutan desde `/docker-entrypoint-initdb.d` solo con el directorio de datos
+vacío (primer arranque). Los cambios posteriores se aplican con `psql`; los scripts nuevos son idempotentes:
 
 ```bash
 kubectl --context local-ha-admin -n platform-training exec -i postgres-statefulset-0 -- \
   psql -U platform_training -v ON_ERROR_STOP=1 < src/scripts/docker/04-durations-votes.sql
 ```
 
-Demo login: company `0000000001`, user `TEST`, password `1073741824`.
+## Repositorios Relacionados
 
-## Demo reset
+### Repositorio Actual
+- [platform-training-postgres](https://github.com/luis122448/platform-training-postgres)
 
-`src/scripts/maintenance/reset-demo.sql` (not an init script) restores the seed state: removes
-progress, exam attempts, votes and user comments, and resets the seed like counters. The backend
-smoke test (`platform-training-springboot/scripts/smoke-test.sh`) expects this clean state.
+### Repositorios Relacionados
 
-## Local development
+- [platform-training-angular](https://github.com/luis122448/platform-training-angular) — Frontend: aplicación web (Angular 16 + Tailwind).
+- [platform-training-springboot](https://github.com/luis122448/platform-training-springboot) — Backend: API REST (Spring Boot 3.1 + Java 17).
+- [platform-training-bash](https://github.com/luis122448/platform-training-bash) — Despliegue: manifiestos de Kubernetes, GitLab CI y scripts.
 
-```bash
-export POSTGRES_PASSWORD='<password>'
-docker compose up -d --build
-psql -h localhost -U platform_training -d platform_training -c '\dt'
-```
+Los repositorios se publican en GitHub y en el grupo **Platform Training** de GitLab (`git.bbg.pe/platform-training`), donde corren los pipelines.
 
-## Production (local-ha cluster)
+## Configuración del Entorno
 
-- Image: `harbor.bbg.pe/platform-training/platform-training-postgres`, built by GitLab CI on
-  every push to `main` (`.gitlab-ci.yml`).
-- Runs as StatefulSet `postgres-statefulset` in namespace `platform-training`, PVC 5Gi on
-  StorageClass `nas-aimax`. Manifests: `platform-training-bash/kubernetes/10-postgres.yml`.
-- The deploy job is manual: a rollout restarts the pod, data stays on the PVC.
+1. **Clonar el Repositorio**
+    ```bash
+    git clone https://github.com/luis122448/platform-training-postgres.git
+    cd platform-training-postgres
+    ```
 
-Port-forward for local development against the cluster:
+2. **Levantar la base de datos local**
+    ```bash
+    export POSTGRES_PASSWORD='<password>'
+    docker compose up -d --build
+    psql -h localhost -U platform_training -d platform_training -c '\dt'
+    ```
 
+## Despliegue en Producción
+
+- Imagen `harbor.bbg.pe/platform-training/platform-training-postgres`, construida por GitLab CI en cada push a `main`.
+- StatefulSet `postgres-statefulset` en el namespace `platform-training`, PVC de 5Gi en la StorageClass `nas-aimax`
+  (manifiesto en `platform-training-bash/kubernetes/10-postgres.yml`).
+- El job de deploy es manual: un rollout reinicia el pod y los datos permanecen en el PVC.
+
+Port-forward para desarrollo local contra el cluster:
 ```bash
 kubectl --context local-ha-admin -n platform-training port-forward svc/postgres-service 15433:5432
 ```
 
-## License
-MIT License.
+## Contribuciones
+Las contribuciones son bienvenidas. Siéntete libre de mejorar este proyecto, agregar nuevas características o corregir problemas identificados. Para contribuir, crea un Pull Request o abre un Issue.
+
+## Licencia
+Este proyecto está bajo la licencia MIT License.
