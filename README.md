@@ -25,6 +25,12 @@ kubectl --context local-ha-admin -n platform-training exec -i postgres-statefuls
 
 Demo login: company `0000000001`, user `TEST`, password `1073741824`.
 
+## Demo reset
+
+`src/scripts/maintenance/reset-demo.sql` (not an init script) restores the seed state: removes
+progress, exam attempts, votes and user comments, and resets the seed like counters. The backend
+smoke test (`platform-training-springboot/scripts/smoke-test.sh`) expects this clean state.
+
 ## Local development
 
 ```bash
