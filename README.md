@@ -21,6 +21,7 @@ Acceso demo: empresa `0000000001`, usuario `TEST`, contraseña `1073741824` (la 
 | `src/scripts/docker/04-durations-votes.sql` | Duración real de los videos (`tbl_class.duration`) y un voto por usuario (`tbl_comment_vote`) |
 | `src/scripts/docker/05-demo-content.sql` | Contenido demo: 5 módulos más (Logística, Comercial, Contabilidad y Finanzas, Tesorería, Producción), 8 cursos, clases con videos reales, docentes, exámenes y comentarios |
 | `src/scripts/docker/06-showcase-comments.sql` | Comentarios del curso 1 (vitrina): autores ficticios con avatares ilustrados (sin acceso al login) y fechas relativas al día de ejecución |
+| `src/scripts/docker/07-media.sql` | Catálogo de video autoalojado (`tbl_media_video`): estado `UPLOADED/PROCESSING/READY/FAILED`, metadatos, renditions HLS y crédito/licencia; lo usa `platform-training-server` |
 | `src/scripts/maintenance/reset-demo.sql` | Restaura la demo al estado inicial: progreso, intentos, votos y comentarios de usuarios; conserva los comentarios semilla (1-99 y 101-110) con sus likes y fechas relativas (no es un script de inicio) |
 
 Los scripts de `docker/` se ejecutan desde `/docker-entrypoint-initdb.d` solo con el directorio de datos
@@ -40,6 +41,7 @@ kubectl --context local-ha-admin -n platform-training exec -i postgres-statefuls
 
 - [platform-training-angular](https://github.com/luis122448/platform-training-angular) — Frontend: aplicación web (Angular 16 + Tailwind).
 - [platform-training-springboot](https://github.com/luis122448/platform-training-springboot) — Backend: API REST (Spring Boot 3.1 + Java 17).
+- [platform-training-server](https://github.com/luis122448/platform-training-server) — Media: subida de video, transcodificación HLS y streaming firmado (FastAPI).
 - [platform-training-bash](https://github.com/luis122448/platform-training-bash) — Despliegue: manifiestos de Kubernetes, GitLab CI y scripts.
 
 Los repositorios se publican en GitHub y en el grupo **Platform Training** de GitLab (`git.bbg.pe/platform-training`), donde corren los pipelines.
