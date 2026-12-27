@@ -24,6 +24,7 @@ WHERE id_company = 0 AND id_course = 1 AND id_teacher = 0;
 -- Display names of the demo accounts (usernames and passwords unchanged)
 UPDATE public.tbl_user SET name = 'Valeria', last_name = 'Ramos' WHERE id_user = 1 AND username = 'TEST' AND name = 'TESTING';
 UPDATE public.tbl_user SET name = 'Administrador', last_name = 'TSI' WHERE id_user = 0 AND username = 'ADMIN' AND name = 'ADMINISTRATOR';
-UPDATE public.tbl_user SET name = 'Usuario', last_name = 'Invitado' WHERE id_user = 2 AND username = 'USER' AND name = 'GENERIC USER';
+-- USER writes most of the seeded questions in the comments: it reads as a student
+UPDATE public.tbl_user SET name = 'Martín', last_name = 'Salas' WHERE id_user = 2 AND username = 'USER' AND name IN ('GENERIC USER', 'Usuario');
 UPDATE public.tbl_user SET name = 'Visitante', last_name = NULL WHERE id_user = 3 AND username = 'ANONYMOUS' AND name = 'ANONYMOUS';
 UPDATE public.tbl_user SET name = 'Soporte', last_name = 'TSI' WHERE id_user = 4 AND username = 'SUPPORT' AND name = 'SUPPORT TSI';
