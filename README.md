@@ -12,9 +12,16 @@ database of the project and is independent from Smart-Shell.
 | `src/scripts/docker/01-schema.sql` | Schema (tables `tbl_*`), generated from the Spring Boot JPA entities |
 | `src/scripts/docker/02-data.sql` | Demo data: company, users, teacher, module RR HH, course, classes (YouTube) and comments |
 | `src/scripts/docker/03-exam.sql` | Exam attempts table (`tbl_user_exam`) and the 20-question bank for exam 1 |
+| `src/scripts/docker/04-durations-votes.sql` | Real video durations (`tbl_class.duration`) and one vote per user per comment (`tbl_comment_vote`) |
 
 The scripts run automatically from `/docker-entrypoint-initdb.d` only when the data directory is
-empty (first start). Later schema changes must be applied manually with `psql`.
+empty (first start). Later schema changes must be applied manually with `psql`; new scripts are
+written idempotently so they can be run against an existing database:
+
+```bash
+kubectl --context local-ha-admin -n platform-training exec -i postgres-statefulset-0 -- \
+  psql -U platform_training -v ON_ERROR_STOP=1 < src/scripts/docker/04-durations-votes.sql
+```
 
 Demo login: company `0000000001`, user `TEST`, password `1073741824`.
 
