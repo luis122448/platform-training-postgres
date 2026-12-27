@@ -1,4 +1,5 @@
--- Resets the demo to its seed state: progress, exam attempts, votes and user comments.
+-- Resets the demo to its seed state: progress (class/course/module, incl. watched ranges), exam attempts, votes and user comments.
+-- Progress rows are recreated empty by the backend on the next login (RegisterUserInit).
 -- Seed comments are ids 1-99 (06-showcase-comments.sql) and 101-110 (05-demo-content.sql); seed likes and
 -- relative dates are restored so the demo always reads "Hace 3 días", "Hace 2 semanas"...
 -- Generated together with 06-showcase-comments.sql; keep both in sync.
@@ -10,6 +11,7 @@ DELETE FROM tbl_comment WHERE id_comment NOT BETWEEN 1 AND 99 AND id_comment NOT
 DELETE FROM tbl_comment WHERE id_comment NOT BETWEEN 1 AND 99 AND id_comment NOT BETWEEN 101 AND 110;
 DELETE FROM tbl_user_class;
 DELETE FROM tbl_user_course;
+DELETE FROM tbl_user_module;
 SELECT setval('seq_tbl_comment_id_comment', 111, false);
 UPDATE tbl_comment SET status = 'Y', dislike_comment = 0 WHERE id_comment BETWEEN 1 AND 99 OR id_comment BETWEEN 101 AND 110;
 UPDATE tbl_comment SET like_comment=14, register_date=((now() AT TIME ZONE 'America/Lima')::date - 50 + TIME '09:20' + INTERVAL '0 minutes') WHERE id_comment=1;
