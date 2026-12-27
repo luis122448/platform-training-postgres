@@ -23,6 +23,7 @@ Acceso demo: empresa `0000000001`, usuario `TEST`, contraseña `1073741824` (la 
 | `src/scripts/docker/06-showcase-comments.sql` | Comentarios del curso 1 (vitrina): autores ficticios con avatares ilustrados (sin acceso al login) y fechas relativas al día de ejecución |
 | `src/scripts/docker/07-media.sql` | Catálogo de video autoalojado (`tbl_media_video`): estado `UPLOADED/PROCESSING/READY/FAILED`, metadatos, renditions HLS y crédito/licencia; lo usa `platform-training-server` |
 | `src/scripts/docker/08-class-progress.sql` | Progreso de visualización en `tbl_user_class` (`last_position_seconds`, `watched_ranges` jsonb, `watched_seconds`, `completed_at`, `last_watched_at`), filas de `tbl_user_module` y origen del video por clase (`tbl_class.video_source` `YOUTUBE`/`HOSTED`, `id_media_video` → `tbl_media_video`) |
+| `src/scripts/docker/09-hosted-videos.sql` | Pasa las clases a la copia propia de su video (servicio de medios, HLS 480p/720p), con autorización de Grupo TSI. Solo cambia una clase si su video existe en `tbl_media_video` con estado `READY`; en una BD nueva no hace nada y las clases siguen en YouTube |
 | `src/scripts/maintenance/reset-demo.sql` | Restaura la demo al estado inicial: progreso (clase/curso/módulo y rangos vistos), intentos, votos y comentarios de usuarios; conserva los comentarios semilla (1-99 y 101-110) con sus likes y fechas relativas (no es un script de inicio) |
 
 Los scripts de `docker/` se ejecutan desde `/docker-entrypoint-initdb.d` solo con el directorio de datos
